@@ -1,9 +1,12 @@
 #!/bin/bash
-# Start only in a terminal in the intended Linux desktop.
+# check, login: start only in a terminal in the intended Linux desktop.
+# remote: no terminal or browser needed here. The person approves on their own device. See remote.md.
 set -euo pipefail
 umask 077
-if [[ $# != 2 || $1 != /* || ! -x $1/cli/usr/bin/unity || ! -x $1/store/usr/bin/gnome-keyring-daemon || ! $2 =~ ^(check|login)$ ]]; then
+if ! [[ $# == 2 && $2 =~ ^(check|login)$ || $# == 3 && $2 == remote && $3 == /* && -d $3 ]] ||
+  [[ $1 != /* || ! -x $1/cli/usr/bin/unity || ! -x $1/store/usr/bin/gnome-keyring-daemon ]]; then
   echo 'Usage: bash session.sh /absolute/prepared/folder check|login' >&2
+  echo '       bash session.sh /absolute/prepared/folder remote /absolute/state/folder' >&2
   exit 2
 fi
 if [[ $2 == login && ( ! -t 0 || ! -t 1 || -z ${DISPLAY:-} || ! -x /usr/bin/chromium ) ]]; then
@@ -40,4 +43,4 @@ case "$1" in
 esac
 OPEN
 chmod 700 "$XDG_RUNTIME_DIR/web/xdg-open"
-dbus-run-session -- bash "$(dirname "$0")/private.sh" "$1" "$2"
+dbus-run-session -- bash "$(dirname "$0")/private.sh" "$@"

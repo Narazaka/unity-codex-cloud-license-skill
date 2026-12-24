@@ -1,6 +1,6 @@
 ---
 name: unity-cloud-license
-description: Use when Unity Editor or Unity Personal needs activation on a managed Linux cloud desktop, unityhub:// is blocked, the CLI has no Secret Service, or a different shell reports No licenses. Unity ライセンス認証、クラウドでの Editor 検証。
+description: Use when Unity Editor or Unity Personal needs activation on a managed Linux cloud desktop, unityhub:// is blocked, the CLI has no Secret Service, the person cannot operate the cloud terminal or browser, or a different shell reports No licenses. Unity ライセンス認証、クラウドでの Editor 検証。
 ---
 
 # クラウドでUnity Personalを使って検証する
@@ -23,7 +23,7 @@ bash "$S/prepare.sh" "$R" && bash "$S/session.sh" "$R" check
 ```
 
 - `License active? yes` なら手順3へ。既存の認証をログアウトしない。
-- `no` のときは、デスクトップの端末であることを確認してから手順2へ。ここでの `Signed in to private store?` は新しい一時鍵束の状態だけを示す。
+- `no` のときは、デスクトップの端末であることを確認してから手順2へ。本人がクラウド側の端末を操作できない環境（Claude Codeのクラウドなど）では、手順2の代わりに[別の端末で承認する手順](remote.md)を使う。ここでの `Signed in to private store?` は新しい一時鍵束の状態だけを示す。
 - 準備済みのディレクトリで再確認するには `bash "$S/session.sh" "$R" check` だけを使う。判定不能なら停止。作業先とCLIの設定先が書き込み可能か、Secret Serviceが起動したかを調べる。通常シェルの `No licenses` だけを根拠に再認証しない。
 
 ## 2　本人に操作を渡す
@@ -79,13 +79,14 @@ CLIの `run` はバッチ起動と終了を管理する。`-quit` を渡すと�
 
 Editor終了後、今回の認証用端末だけでEnterを押す。`Signed out.` と端末の終了を確認する。スクリプトはCLIからログアウトし、一時鍵束を破棄する。未確認なら成功と報告しない。ブラウザーのサインイン状態とライセンスの返却は別管理。許可なく既存アカウントをログアウトしたりライセンスを返却したりしない。検証コピー、ログ、展開先とその一時親ディレクトリなど、今回作成した一時物だけを片付ける。
 
-認証リンク、個人情報、CLIの生のJSON、鍵束、証明書、ライセンスファイルをチャット・Git・配布物に残さない。状態は `unity auth status` の `data.loggedIn` と `unity license status` の `data.active` で区別する。
+認証リンク、個人情報、CLIの生のJSON、鍵束、証明書、ライセンスファイルをチャット・Git・配布物に残さない。例外は、[別の端末で承認する手順](remote.md)で本人の了解を得て渡すサインイン用リンクだけ。状態は `unity auth status` の `data.loggedIn` と `unity license status` の `data.active` で区別する。
 
 ## 症状から切り分ける
 
 | 症状 | 確認と対応 |
 |---|---|
 | Hubからの `unityhub://` が拒否される | ハンドラー登録済みでも管理ポリシーの URLBlocklist で止まる場合がある。制限は変更せず公式CLIのHTTPS認証を使う。戻りURLをコピー、再生、共有しない。 |
+| 本人が操作できる端末やブラウザーがクラウド側に無い | [別の端末で承認する手順](remote.md)を使う。サービスアカウントではライセンスを有効化できない。 |
 | `NET::ERR_CERT_AUTHORITY_INVALID` | 警告を無視しない。ブラウザーのプロファイルとOSの信頼ストアの違いを確認。中継環境では[証明書の確認手順](trust.md)を参照。 |
 | `Failed to open URI` | 隔離したD-Busで標準のURL起動が失敗しうる。同梱スクリプトはログイン中だけUnity公式のHTTPSリンクを通常のChromiumに渡す。ポリシーで禁止されていれば停止する。 |
 | 一時鍵束でログインできない | 平文保存に切り替えない。D-Bus、libsecret、書き込み権限を確認。ブラウザーの許可完了前に端末を閉じない。 |

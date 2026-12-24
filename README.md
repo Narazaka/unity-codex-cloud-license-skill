@@ -1,6 +1,6 @@
 # Unity Cloud License for Codex
 
-クラウドのLinuxデスクトップでUnity Personalを使い、Unity Editorの起動とプロジェクトの読み込みを確認するためのCodexスキルです。Unity Hubの `unityhub://` リンクが開けない環境でも、Unity公式CLIのHTTPS認証を利用できます。
+クラウドのLinuxデスクトップでUnity Personalを使い、Unity Editorの起動とプロジェクトの読み込みを確認するためのCodexスキルです。Unity Hubの `unityhub://` リンクが開けない環境でも、Unity公式CLIのHTTPS認証を利用できます。端末もデスクトップも操作できないClaude Codeのクラウドセッションなどでは、手元のブラウザーで承認する[別の手順](remote.md)を使います。
 
 **最初に、Editorを実行するデスクトップでライセンスの有効性を確認します。** 有効であればそのまま検証を進めます。認証が必要な場合は、Unity IDへのサインイン、アクセス許可、規約の確認と同意を利用者本人が行います。
 
@@ -12,7 +12,7 @@ Unityプロジェクトのルートで実行します。既に同名のスキル
 git clone --depth 1 https://github.com/Narazaka/unity-codex-cloud-license-skill.git .agents/skills/unity-cloud-license
 ```
 
-プロジェクトのGitでスキルを管理する場合は、代わりに [ZIP](https://github.com/Narazaka/unity-codex-cloud-license-skill/archive/refs/heads/main.zip) を展開し、`SKILL.md`、`trust.md`、`scripts/` をまとめて `.agents/skills/unity-cloud-license/` にコピーします。
+プロジェクトのGitでスキルを管理する場合は、代わりに [ZIP](https://github.com/Narazaka/unity-codex-cloud-license-skill/archive/refs/heads/main.zip) を展開し、`SKILL.md`、`remote.md`、`trust.md`、`scripts/` をまとめて `.agents/skills/unity-cloud-license/` にコピーします。
 
 ## Codexへの依頼例
 
@@ -37,6 +37,6 @@ Unity Editorと必要なビルドモジュールは別途用意してくださ�
 
 - CLIのログインには一時的な暗号化鍵束を使います。検証が終わったら認証用端末でEnterを押し、`Signed out.` を確認します。
 - CLIからのログアウト、ブラウザーのログアウト、ライセンスの返却はそれぞれ別の操作です。
-- 認証リンクやライセンスファイルをチャットやGitに貼らないでください。証明書の警告が出た場合は認証を止めて接続を確認します。
+- 認証リンクやライセンスファイルをチャットやGitに貼らないでください。手元のブラウザーで承認する手順でだけ、了解を得たうえでサインイン用リンクをチャットに1回出します。証明書の警告が出た場合は認証を止めて接続を確認します。
 
-[準備から後片付けまでの手順](SKILL.md) · [証明書の警告が出た場合](trust.md) · [Unity CLI公式ドキュメント](https://docs.unity.com/en-us/unity-cli/use-unity-cli)
+[準備から後片付けまでの手順](SKILL.md) · [端末を操作できない環境での手順](remote.md) · [証明書の警告が出た場合](trust.md) · [Unity CLI公式ドキュメント](https://docs.unity.com/en-us/unity-cli/use-unity-cli)
